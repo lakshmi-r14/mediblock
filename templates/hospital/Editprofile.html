@@ -1,0 +1,119 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{#   #}
+{#</head>#}
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="text-center">Edit Profile</h2>
+                <form action="/myapp/hospital_editprofile_post/" enctype="multipart/form-data" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="Name">Name</label>
+                            <input type="text" class="form-control" name="Name" placeholder="Enter your name" required value="{{ data.Name }}">
+                    </div>
+
+
+
+
+
+                    <div class="form-group">
+                        <label for="email">Phone</label>
+                        <input type="text" class="form-control" name="phone" placeholder="Enter your Phone" required value="{{ data.Phone }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Photo">Photo</label>
+                        <label><img src="{{ data.Photo }}" height="90" width="90"></label>
+                        <input type="file" class="form-control" name="photo">
+                    </div>
+                    <div class="form-group">
+                        <label for="Pin">Pin</label>
+                        <input type="text" class="form-control" name="pin" placeholder="Enter your pincode" required value="{{ data.Pin }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="Place">Place</label>
+                        <input type="text" class="form-control" name="place" required value="{{ data.Place }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="post">Post</label>
+                        <input type="text" class="form-control" name="post" placeholder="Enter your post" required value="{{ data.Post }}">
+                    </div>
+                    <div class="form-group">
+                        <label for=District>District</label>
+                        <input type="text" class="form-control" name="district" placeholder="Enter your district" required value="{{ data.District }}">
+                    </div>
+
+
+
+
+{#                    offcial details#}
+
+                     <div class="mb-4">
+                    <label for="NABHCertificate" class="form-label">NABHCertificate</label>
+                         <label><a href="{{ data.NABHCertificate }}"></a></label>
+
+                    <input type="file"
+                           class="form-control"
+                           id="NABHCertificate"
+                           name="NABHCertificate"
+                           accept=".pdf,.doc,image/jpeg"
+                           required>
+                </div>
+                    <div class="mb-4">
+                        <label for="EstablishmentYear" class="form-label">EstablishmentYear</label>
+                        <input type="date" class="form-control" id="EstablishmentYear" name="EstablishmentYear"
+                               placeholder="Enter your Year" value="{{ data.EstablishmentYear|date:'Y-m-d' }} required>
+                    </div>
+
+                <div class="mb-4">
+    <label for="HospitalType" class="form-label">Hospital Type</label>
+    <select class="form-control" id="HospitalType" name="HospitalType" required>
+        <option value="">-- Select Hospital Type --</option>
+
+        <option value="Government" {% if data.HospitalType == "Government" %}selected{% endif %}>Government</option>
+
+        <option value="Private" {% if data.HospitalType == "Private" %}selected{% endif %}>Private</option>
+
+        <option value="Trust" {% if data.HospitalType == "Trust" %}selected{% endif %}>Trust / Charitable</option>
+
+        <option value="General" {% if data.HospitalType == "General" %}selected{% endif %}>General Hospital</option>
+
+        <option value="Multispecialty" {% if data.HospitalType == "Multispecialty" %}selected{% endif %}>Multispecialty</option>
+
+        <option value="SuperSpecialty" {% if data.HospitalType == "SuperSpecialty" %}selected{% endif %}>Super Specialty</option>
+
+        <option value="Clinic" {% if data.HospitalType == "Clinic" %}selected{% endif %}>Clinic</option>
+    </select>
+</div>
+                    <div class="mb-4">
+                        <label for="NABHAccreditationNo" class="form-label">NABHAccreditationNo</label>
+                        <input type="tel" class="form-control" id="NABHAccreditationNo" name="NABHAccreditationNo"
+                               placeholder="Enter your  number" value="{{ data.Post }}" required>
+                    </div>
+
+
+
+
+                    <button type="submit" class="btn btn-primary btn-block">Edit</button>
+                </form>
+
+
+    </div>
+        </div>
+    </div>
+    {% endblock %}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}

@@ -1,0 +1,227 @@
+{#{% extends 'Insurence/insurance_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5">#}
+{#    <h2>Policy Requests</h2>#}
+{##}
+{#    <table class="table table-striped table-bordered">#}
+{#        <tr>#}
+{#            <th>Request ID</th>#}
+{#            <th>Date</th>#}
+{#            <th>Patient ID</th>#}
+{#            <th>Policy ID</th>#}
+{#            <th>Status</th>#}
+{#            <th>Action</th>#}
+{#        </tr>#}
+{##}
+{#        {% for i in data %}#}
+{#        <tr>#}
+{#            <td>{{ i.request_id }}</td>#}
+{#            <td>{{ i.date }}</td>#}
+{#            <td>{{ i.patient_id }}</td>#}
+{#            <td>{{ i.policy_id }}</td>#}
+{#            <td>{{ i.status }}</td>#}
+{##}
+{#              <td>#}
+{#    {% if i.status == 'Pending' %}#}
+{#        <a href="/myapp/view_health_records_company/{{ i.patient_id }}"#}
+{#           class="btn btn-success btn-sm">#}
+{#           Records#}
+{#        </a>#}
+{#        <a href="/myapp/insurance_update_status/{{ i.request_id }}/Approved/"#}
+{#           class="btn btn-success btn-sm">#}
+{#           Approve#}
+{#        </a>#}
+{##}
+{#        <a href="/myapp/insurance_update_status/{{ i.request_id }}/Rejected/"#}
+{#           class="btn btn-danger btn-sm">#}
+{#           Reject#}
+{#        </a>#}
+{#        {% elif i.status == 'Approved' %}#}
+{#        <a href="/myapp/insurance_update_status/{{ i.request_id }}/Rejected/"#}
+{#           class="btn btn-danger btn-sm">#}
+{#           Reject#}
+{#        </a>#}
+{#        {% elif i.status == 'Rejected' %}#}
+{#                <a href="/myapp/insurance_update_status/{{ i.request_id }}/Approved/"#}
+{#           class="btn btn-success btn-sm">#}
+{#           Approve#}
+{#        </a>#}
+{#    {% endif %}#}
+{##}
+{#        {% endfor %}#}
+{#</td>#}
+{#        </tr>#}
+{##}
+{#    </table>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{% extends 'Insurence/insurance_home.html' %}
+{% block body %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --pending: #f39c12;
+        --approved: #27ae60;
+        --rejected: #e74c3c;
+    }
+
+    .request-item {
+        background: #fff;
+        border-radius: 15px;
+        border: 1px solid #edf2f7;
+        margin-bottom: 20px;
+        transition: all 0.2s ease;
+        overflow: hidden;
+    }
+
+    .request-item:hover {
+        box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        border-color: #cbd5e0;
+    }
+
+    /* Status Bar */
+    .status-stripe {
+        width: 8px;
+    }
+    .bg-pending { background-color: var(--pending); }
+    .bg-approved { background-color: var(--approved); }
+    .bg-rejected { background-color: var(--rejected); }
+
+    .id-badge {
+        background: #f1f5f9;
+        color: #475569;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+    }
+
+    .meta-info {
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+
+    .action-panel {
+        background: #f8fafc;
+        border-left: 1px solid #edf2f7;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px;
+    }
+
+    .btn-action {
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: 0.2s;
+    }
+
+    .status-text {
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    .text-pending { color: var(--pending); }
+    .text-approved { color: var(--approved); }
+    .text-rejected { color: var(--rejected); }
+</style>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Incoming Policy Requests</h2>
+            <p class="text-muted">Review patient health records and update claim statuses.</p>
+        </div>
+        <div class="badge bg-primary px-3 py-2 rounded-pill">
+            Total Requests: {{ data|length }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            {% for i in data %}
+            <div class="request-item shadow-sm d-flex">
+                <div class="status-stripe
+                    {% if i.status == 'Pending' %}bg-pending
+                    {% elif i.status == 'Approved' %}bg-approved
+                    {% else %}bg-rejected{% endif %}">
+                </div>
+
+                <div class="flex-grow-1 p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <div class="mb-2">
+                                <span class="id-badge">REQ #{{ i.request_id }}</span>
+                            </div>
+                            <div class="meta-info mt-3">
+                                <i class="far fa-calendar-alt me-2"></i><strong>Date:</strong> {{ i.date }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 border-start ps-4">
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="small text-uppercase text-muted fw-bold d-block">Patient ID</label>
+                                    <span class="fw-bold"><i class="fas fa-user-circle me-2 text-primary"></i>{{ i.patient_id }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <label class="small text-uppercase text-muted fw-bold d-block">Policy ID</label>
+                                    <span class="fw-bold"><i class="fas fa-file-invoice-dollar me-2 text-info"></i>{{ i.policy_id }}</span>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <span class="status-text
+                                    {% if i.status == 'Pending' %}text-pending
+                                    {% elif i.status == 'Approved' %}text-approved
+                                    {% else %}text-rejected{% endif %}">
+                                    Status: {{ i.status }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 action-panel">
+                            {% if i.status == 'Pending' %}
+                                <a href="/myapp/view_health_records_company/{{ i.patient_id }}" class="btn btn-outline-secondary btn-action py-2">
+                                    <i class="fas fa-notes-medical"></i> View Records
+                                </a>
+                                <a href="/myapp/insurance_update_status/{{ i.request_id }}/Approved/" class="btn btn-success btn-action py-2">
+                                    <i class="fas fa-check"></i> Approve
+                                </a>
+                                <a href="/myapp/insurance_update_status/{{ i.request_id }}/Rejected/" class="btn btn-danger btn-action py-2">
+                                    <i class="fas fa-times"></i> Reject
+                                </a>
+                            {% elif i.status == 'Approved' %}
+                                <a href="/myapp/insurance_update_status/{{ i.request_id }}/Rejected/" class="btn btn-outline-danger btn-action">
+                                    <i class="fas fa-undo"></i> Switch to Reject
+                                </a>
+                            {% elif i.status == 'Rejected' %}
+                                <a href="/myapp/insurance_update_status/{{ i.request_id }}/Approved/" class="btn btn-outline-success btn-action">
+                                    <i class="fas fa-undo"></i> Switch to Approve
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center py-5 bg-white rounded-3 border">
+                <i class="fas fa-clipboard-list fa-3x text-light mb-3"></i>
+                <h5 class="text-muted">No policy requests found in the system.</h5>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,152 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{##}
+{#</head>#}
+{#<body>#}
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+    <div class="container">
+    <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="text-center">Add Doctor</h2>
+                <form action="/myapp/add_doctor_post/" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-group mb-3">
+                    <label for="Department">Department</label>
+                    <select name="department" id="department" class="form-control" required onchange="setQualificationAndSpecialisation()">
+                        <option value="">Select Department</option>
+                        {% for i in data %}
+                            <option value="{{ i.id }}">{{ i.Name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Name -->
+                <div class="form-group mb-3">
+                    <label for="Name">Name</label>
+                    <input type="text" class="form-control" id="Name" name="name"
+                           placeholder="Enter your name"
+                           pattern="[A-Za-z ]+"
+                           title="Only letters are allowed"
+                           required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group mb-3">
+                    <label for="Email">Email</label>
+                    <input type="email" class="form-control" id="Email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <!-- Qualification -->
+                <div class="form-group mb-3">
+                    <label for="Qualification">Qualification</label>
+                    <input type="text" class="form-control" id="Qualification" name="Qualification"
+                           placeholder="Qualification will auto fill" required>
+                </div>
+
+                <!-- Specialisation -->
+                <div class="form-group mb-3">
+                    <label for="Specialisation">Specialisation</label>
+                    <input type="text" class="form-control" id="Specialisation" name="Specialisation"
+                           placeholder="Specialisation will auto fill"
+                           pattern="[A-Za-z ]+"
+                           title="Only letters are allowed"
+                           required>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group mb-3">
+                    <label for="Phone">Phone</label>
+                    <input type="text" class="form-control" id="Phone" name="Phone"
+                           pattern="[0-9]{10}" maxlength="10"
+                           placeholder="Enter Phone Number" required>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-group mb-3">
+                    <label for="Experience">Experience</label>
+                    <input type="text" class="form-control" id="Experience" name="Experience"
+                           placeholder="Enter Experience" required>
+                </div>
+
+                <!-- Qualification Certificate -->
+                <div class="form-group mb-3">
+                    <label for="Qualification_certificate">Qualification Certificate</label>
+                    <input type="file" class="form-control" id="Qualification_certificate"
+                           name="Qualification_certificate" required>
+                </div>
+
+                <!-- Photo -->
+                <div class="form-group mb-3">
+                    <label for="Photo">Photo</label>
+                    <input type="file" class="form-control" id="Photo" name="photo" required>
+                </div>
+
+                <!-- Gender -->
+                <div class="form-group mb-3">
+                    <label>Gender</label><br>
+                    <input type="radio" name="gender" value="Male" required> Male
+                    <input type="radio" name="gender" value="Female" required> Female
+                    <input type="radio" name="gender" value="Other" required> Other
+                </div>
+
+                <!-- DOB -->
+<div class="form-group mb-3">
+    <label for="DOB">DOB</label>
+    <input type="date" class="form-control" id="DOB" name="DOB" required>
+</div>
+
+<script>
+// Set max date to today to prevent future DOB
+const dobInput = document.getElementById("DOB");
+const today = new Date().toISOString().split("T")[0];
+dobInput.setAttribute("max", today);
+</script>
+                <!-- Pin -->
+                <div class="form-group mb-3">
+                    <label for="Pin">Pin</label>
+                    <input type="text" class="form-control" id="Pin" name="pin"
+                           pattern="[0-9]{6}" maxlength="6"
+                           placeholder="Enter Pincode" required>
+                </div>
+
+                <!-- Place -->
+                <div class="form-group mb-3">
+                    <label for="Place">Place</label>
+                    <input type="text" class="form-control" id="Place" name="place"
+                           pattern="[A-Za-z ]+" required>
+                </div>
+
+                <!-- Post -->
+                <div class="form-group mb-3">
+                    <label for="Post">Post</label>
+                    <input type="text" class="form-control" id="Post" name="post"
+                           pattern="[A-Za-z ]+" required>
+                </div>
+
+                <!-- District -->
+                <div class="form-group mb-3">
+                    <label for="District">District</label>
+                    <input type="text" class="form-control" id="distric" name="distric"
+                           pattern="[A-Za-z ]+" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Add Doctor</button>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+

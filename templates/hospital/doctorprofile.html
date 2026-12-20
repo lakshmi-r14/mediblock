@@ -1,0 +1,147 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#</head>#}
+{#<body>#}
+
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<style>
+    :root {
+        --med-blue: #0056b3;
+        --light-blue: #e7f1ff;
+        --text-dark: #2d3436;
+    }
+    .profile-wrapper {
+        max-width: 850px;
+        margin: 2rem auto;
+    }
+    .profile-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 86, 179, 0.1);
+        overflow: hidden;
+        background: #fff;
+    }
+    .profile-header {
+        background: linear-gradient(135deg, #0056b3, #00b4db);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    .doctor-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 4px solid rgba(255,255,255,0.3);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .info-section-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--med-blue);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 2px solid var(--light-blue);
+        margin-bottom: 15px;
+        padding-bottom: 5px;
+    }
+    .info-label {
+        font-size: 0.7rem;
+        color: #636e72;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 0;
+    }
+    .info-value {
+        font-size: 0.9rem;
+        color: var(--text-dark);
+        margin-bottom: 12px;
+        font-weight: 500;
+    }
+    .badge-dept {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(5px);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+    }
+</style>
+
+<div class="container">
+    <div class="profile-wrapper">
+        <div class="card profile-card">
+            <div class="profile-header">
+                <img src="{{ doctor.Photo }}" class="rounded-circle doctor-img mb-2" alt="Doctor Photo">
+                <h3 class="mb-0 fw-bold">{{ doctor.Name }}</h3>
+                <p class="mb-2 opacity-75">{{ doctor.Qualification }}</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <span class="badge-dept">{{ doctor.DEPARTMENT.Department_name }}</span>
+                    <span class="badge-dept">{{ doctor.Specialisation }}</span>
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="info-section-title">Professional Information</div>
+                <div class="row">
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Hospital</p>
+                        <p class="info-value">{{ doctor.HOSPITAL.Hospital_name }}</p>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Experience</p>
+                        <p class="info-value">{{ doctor.Experience }} Years</p>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Gender</p>
+                        <p class="info-value">{{ doctor.Gender }}</p>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Email</p>
+                        <p class="info-value text-truncate">{{ doctor.Email }}</p>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Phone</p>
+                        <p class="info-value">{{ doctor.Phone }}</p>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Certificate</p>
+                        <p class="info-value">
+                            <a href="{{ doctor.Qualification_certificate }}" target="_blank" class="text-decoration-none text-primary">
+                                <i class="fas fa-file-pdf"></i> View File
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-section-title mt-3">Location & Personal</div>
+                <div class="row">
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Date of Birth</p>
+                        <p class="info-value">{{ doctor.Dob }}</p>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">Place / Post</p>
+                        <p class="info-value">{{ doctor.Place }}, {{ doctor.Post }}</p>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <p class="info-label">District - Pin</p>
+                        <p class="info-value">{{ doctor.District }} - {{ doctor.Pin }}</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 pt-3 border-top">
+                    <button onclick="window.print()" class="btn btn-outline-secondary btn-sm px-4 rounded-pill ms-2">Print Info</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{#</body>#}
+{#</html>#}

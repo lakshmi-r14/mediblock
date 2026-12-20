@@ -1,0 +1,190 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{#   #}
+{#</head>#}
+{#<body>#}
+{#{% extends 'hospital/hospital_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">Add Schedule</h2>#}
+{#                <form action="/myapp/hospital_addshedule_post/" method="post" enctype="multipart/form-data">#}
+{#                    {% csrf_token %}#}
+{#                    <div class="form-group">#}
+{#                        <label for="From_time">From time</label>#}
+{#                        <input type="time" class="form-control" id="From_time" name="From_time"  required>#}
+{#                    </div>#}
+{#                     <div class="form-group">#}
+{#                        <label for="To_time">To_time</label>#}
+{#                        <input type="time" class="form-control" id="To_time" name="To_time"  required>#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Day">Day</label>#}
+{#                        <input type="text" class="form-control" id="Day" name="Day"  required>#}
+{#                    </div><div class="form-group">#}
+{#                        <label for="Date">Date</label>#}
+{#                        <input type="date" class="form-control" id="Date" name="Date"  required>#}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="Doctor">Doctor</label>#}
+{#                        <select name="Doctor" class="form-control">#}
+{#                            {% for i in data  %}#}
+{##}
+{#                            <option value="{{ i.id }}">{{ i.Name }}</option>#}
+{#                            {% endfor %}#}
+{##}
+{##}
+{#                        </select>#}
+{#                    </div>#}
+{##}
+{#                    <button type="Signup" class="btn btn-primary btn-block">Add</button>#}
+{#                </form>#}
+{##}
+{##}
+{#    </div>#}
+{#        </div>#}
+{#    </div>#}
+{#{% endblock %}#}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<style>
+    .schedule-card {
+        max-width: 550px;
+        margin: 3rem auto;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 86, 179, 0.1);
+        background: #fff;
+        overflow: hidden;
+    }
+    .card-header-blue {
+        background: linear-gradient(45deg, #0056b3, #00b4db);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    .card-header-blue i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px 15px;
+        border: 1px solid #dee2e6;
+    }
+    .form-control:focus {
+        border-color: #0056b3;
+        box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+    }
+    .btn-add {
+        background: #0056b3;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn-add:hover {
+        background: #004494;
+        transform: translateY(-2px);
+    }
+    .time-slot-group {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="container">
+    <div class="schedule-card">
+        <div class="card-header-blue">
+            <i class="fas fa-calendar-plus"></i>
+            <h4 class="mb-0">Create Doctor Schedule</h4>
+            <p class="small mb-0 opacity-75">Set the availability for your medical staff</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+            <form action="/myapp/hospital_addshedule_post/" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    <label class="form-label">Select Doctor</label>
+                    <select name="Doctor" class="form-select form-control" required>
+                        <option value="" selected disabled>Choose a doctor...</option>
+                        {% for i in data %}
+                        <option value="{{ i.id }}">Dr. {{ i.Name }} ({{ i.Specialisation }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" name="Date" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Day</label>
+                        <select name="Day" class="form-select form-control" required>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="time-slot-group">
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label">From Time</label>
+                            <input type="time" class="form-control" name="From_time" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">To Time</label>
+                            <input type="time" class="form-control" name="To_time" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-add w-100 shadow-sm mt-2">
+                    Confirm & Save Schedule
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="/myapp/viewschedule_get/" class="text-muted small text-decoration-none">
+                    <i class="fas fa-list me-1"></i> View Existing Schedules
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

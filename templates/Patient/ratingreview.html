@@ -1,0 +1,195 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Rate & Review</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#  <!-- Optional: Font Awesome for star icons -->#}
+{#  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">#}
+{#</head>#}
+{#<body>#}
+{##}
+{#{% extends 'Patient/home_patient.html' %}#}
+{#{% block body %}#}
+{#  <div class="container mt-5">#}
+{#    <h4 class="mb-4">Rate and Review</h4>#}
+{#    <form action="/myapp/sent_review_post/" method="post">#}
+{#                    {% csrf_token %}#}
+{##}
+{#      <div class="mb-3">#}
+{#        <label class="form-label d-block">Rating</label>#}
+{#        <div class="form-check form-check-inline">#}
+{#          <input class="form-check-input" type="radio" name="rating" id="rate1" value="1" required>#}
+{#          <label class="form-check-label" for="rate1"><i class="fas fa-star text-warning"></i></label>#}
+{#        </div>#}
+{#        <div class="form-check form-check-inline">#}
+{#          <input class="form-check-input" type="radio" name="rating" id="rate2" value="2">#}
+{#          <label class="form-check-label" for="rate2"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></label>#}
+{#        </div>#}
+{#        <div class="form-check form-check-inline">#}
+{#          <input class="form-check-input" type="radio" name="rating" id="rate3" value="3">#}
+{#          <label class="form-check-label" for="rate3"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></label>#}
+{#        </div>#}
+{#        <div class="form-check form-check-inline">#}
+{#          <input class="form-check-input" type="radio" name="rating" id="rate4" value="4">#}
+{#          <label class="form-check-label" for="rate4"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></label>#}
+{#        </div>#}
+{#        <div class="form-check form-check-inline">#}
+{#          <input class="form-check-input" type="radio" name="rating" id="rate5" value="5">#}
+{#          <label class="form-check-label" for="rate5"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i></label>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <!-- Review Text -->#}
+{#      <div class="mb-3">#}
+{#        <label for="reviewText" class="form-label">Your Review</label>#}
+{#          <input type="hidden" name="id" value="{{ id }}">#}
+{#        <textarea name="review" class="form-control" id="reviewText" rows="4" placeholder="Write your review here..." required></textarea>#}
+{#      </div>#}
+{##}
+{#      <!-- Submit Button -->#}
+{#      <button type="submit" class="btn btn-success">Submit Review</button>#}
+{#    </form>#}
+{#  </div>#}
+{#{% endblock %}#}
+{#  <!-- Bootstrap + Font Awesome Scripts -->#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+{% extends 'Patient/home_patient.html' %}
+{% block body %}
+
+<style>
+    .rating-wrapper {
+        max-width: 550px;
+        margin: 3rem auto;
+    }
+    .rating-card {
+        border: none;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+    .rating-header {
+        background: linear-gradient(135deg, #11998e, #38ef7d); /* Fresh Green Gradient */
+        color: white;
+        padding: 2rem;
+        text-align: center;
+    }
+    /* Star Rating Styling */
+    .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 0;
+    }
+    .star-rating input {
+        display: none;
+    }
+    .star-rating label {
+        font-size: 2.5rem;
+        color: #ddd;
+        cursor: pointer;
+        transition: color 0.2s ease-in-out;
+    }
+    /* Light up stars on hover and when checked */
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: #f1c40f;
+    }
+    .form-control {
+        border-radius: 12px;
+        border: 1px solid #edf2f7;
+        padding: 15px;
+        background-color: #f8fafc;
+    }
+    .form-control:focus {
+        border-color: #11998e;
+        box-shadow: 0 0 0 4px rgba(17, 153, 142, 0.1);
+        background-color: #fff;
+    }
+    .btn-submit {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 700;
+        color: white;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+    }
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <div class="rating-wrapper">
+        <div class="card rating-card">
+            <div class="rating-header">
+                <i class="fas fa-star-half-alt fa-3x mb-3"></i>
+                <h3 class="fw-bold">Your Feedback Matters</h3>
+                <p class="mb-0 opacity-75 small">How was your overall experience?</p>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <form action="/myapp/sent_review_post/" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ id }}">
+
+                    <div class="mb-4 text-center">
+                        <label class="fw-bold text-muted d-block mb-2">Tap a Star to Rate</label>
+                        <div class="star-rating">
+                            <input type="radio" name="rating" id="rate5" value="5" required>
+                            <label for="rate5" title="Excellent"><i class="fas fa-star"></i></label>
+
+                            <input type="radio" name="rating" id="rate4" value="4">
+                            <label for="rate4" title="Good"><i class="fas fa-star"></i></label>
+
+                            <input type="radio" name="rating" id="rate3" value="3">
+                            <label for="rate3" title="Average"><i class="fas fa-star"></i></label>
+
+                            <input type="radio" name="rating" id="rate2" value="2">
+                            <label for="rate2" title="Poor"><i class="fas fa-star"></i></label>
+
+                            <input type="radio" name="rating" id="rate1" value="1">
+                            <label for="rate1" title="Very Poor"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="reviewText" class="fw-bold text-muted mb-2">Share more details</label>
+                        <textarea
+                            name="review"
+                            class="form-control"
+                            id="reviewText"
+                            rows="4"
+                            placeholder="Tell us about the service, doctor, or facility..."
+                            required></textarea>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-paper-plane me-2"></i> Post Review
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="javascript:history.back()" class="text-muted small text-decoration-none">
+                <i class="fas fa-times me-1"></i> Cancel and go back
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

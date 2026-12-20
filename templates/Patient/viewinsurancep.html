@@ -1,0 +1,205 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Insurance Data Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#{% extends 'Patient/home_patient.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Insurance</h2>#}
+{#    <table id="complaintTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>SI</th>#}
+{#          <th>Name</th>#}
+{#          <th>Email</th>#}
+{#          <th>Photo</th>#}
+{#          <th>Phone</th>#}
+{#          <th>Place</th>#}
+{#          <th>Post</th>#}
+{#          <th>Pin</th>#}
+{#          <th>Distict</th>#}
+{#          <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#        {% for i in data %}#}
+{##}
+{##}
+{##}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.Name }}</td>#}
+{#          <td>{{ i.Email }}</td>#}
+{#          <td><img src="{{ i.Photo }}" style="height: 150px;width: 120px"/></td>#}
+{#          <td>{{ i.Phone }}</td>#}
+{#          <td>{{ i.Place }}</td>#}
+{#          <td>{{ i.Post }}</td>#}
+{#          <td>{{ i.Pin }}</td>#}
+{#          <td>{{ i.District }}</td>#}
+{#            <td><a href="/myapp/patient_view_policy/{{ i.id }}#c">Policy</a><div><a href="/myapp/patient_sent_review/{{ i.id }}#c">Review</a> </div></td>#}
+{#          </td>#}
+{#        </tr>#}
+{#         {% endfor %}#}
+{#        <!-- Add more rows dynamically from backend -->#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#{% endblock %}#}
+
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+
+{% extends 'Patient/home_patient.html' %}
+{% block body %}
+<style>
+    /* Professional Font & Background */
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* Card styling for the table container */
+    .table-container {
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 2rem;
+        margin-top: 30px;
+    }
+
+    /* Table Header Styling */
+    .table thead {
+        background-color: #4e73df;
+        color: white;
+    }
+
+    .table thead th {
+        border: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        padding: 15px;
+    }
+
+    /* Image Styling */
+    .profile-img {
+        object-fit: cover;
+        border-radius: 8px;
+        border: 2px solid #eee;
+        transition: transform 0.3s ease;
+    }
+
+    .profile-img:hover {
+        transform: scale(1.1);
+    }
+
+    /* Button/Action Styling */
+    .btn-action {
+        border-radius: 20px;
+        padding: 5px 15px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 5px;
+        transition: all 0.3s;
+    }
+
+    .btn-policy {
+        background-color: #4e73df;
+        color: white !important;
+    }
+
+    .btn-review {
+        background-color: #1cc88a;
+        color: white !important;
+    }
+
+    .btn-action:hover {
+        opacity: 0.8;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="container">
+    <div class="table-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary fw-bold">Insurance Providers</h2>
+            <span class="badge bg-secondary">{{ data|length }} Found</span>
+        </div>
+
+        <div class="table-responsive">
+            <table id="complaintTable" class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Provider</th>
+                        <th>Contact Info</th>
+                        <th>Location</th>
+{#                        <th>IRDAI_certificate</th>#}
+{#                        <th>registration_certificate</th>#}
+{#                        <th>License_number</th>#}
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td class="fw-bold text-muted">{{ forloop.counter }}</td>
+
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="{{ i.Photo }}" class="profile-img me-3" style="height: 60px; width: 60px;">
+                                <div>
+                                    <div class="fw-bold">{{ i.Name }}</div>
+                                    <small class="text-muted">{{ i.Email }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="small"><i class="bi bi-telephone"></i> {{ i.Phone }}</div>
+                        </td>
+
+                        <td>
+                            <div class="small fw-bold">{{ i.District }}</div>
+                            <div class="text-muted small">{{ i.Place }}, {{ i.Pin }}</div>
+                        </td>
+
+
+
+
+                        <td class="text-center">
+                            <a href="/myapp/patient_view_policy/{{ i.id }}#c" class="btn-action btn-policy">
+                                View Policy
+                            </a>
+                            <a href="/myapp/patient_sent_review/{{ i.id }}#c" class="btn-action btn-review">
+                                Write Review
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

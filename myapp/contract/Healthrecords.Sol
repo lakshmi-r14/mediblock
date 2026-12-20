@@ -1,0 +1,148 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract HealthInsurance {
+
+    // ==============================
+    // HEALTH RECORD SECTION
+    // ==============================
+
+    struct HealthRecord {
+        string file;
+        string date;
+        string time;
+        string recordType;
+        uint256 p_id;   // Patient ID
+        uint256 d_id;   // Doctor ID
+    }
+
+    mapping(uint256 => HealthRecord) private healths;
+    uint256[] private healthIds;      // Track IDs
+    uint256 private index_health = 0;
+
+    // ✅ Add health record
+    function addHealth(
+        string memory file,
+        string memory date,
+        string memory time,
+        string memory recordType,
+        uint256 p_id,
+        uint256 d_id
+    ) public {
+        index_health++;
+        healthIds.push(index_health);
+
+        healths[index_health] = HealthRecord(
+            file,
+            date,
+            time,
+            recordType,
+            p_id,
+            d_id
+        );
+    }
+
+    // ✅ Get single health record
+    function getHealth(uint256 id)
+        public
+        view
+        returns (
+            string memory,
+            string memory,
+            string memory,
+            string memory,
+            uint256,
+            uint256
+        )
+    {
+        HealthRecord memory health = healths[id];
+
+        return (
+            health.file,
+            health.date,
+            health.time,
+            health.recordType,
+            health.p_id,
+            health.d_id
+        );
+    }
+
+    // ✅ Get all health IDs
+    function getAllHealthIds()
+        public
+        view
+        returns (uint256[] memory)
+    {
+        return healthIds;
+    }
+
+    // ==============================
+    // POLICY REQUEST SECTION
+    // ==============================
+
+    struct PolicyRequest {
+        string requestDate;
+        string status;     // Pending / Approved / Rejected
+        uint256 patientId;
+        uint256 policyId;
+    }
+
+    mapping(uint256 => PolicyRequest) private policyRequests;
+    uint256[] private policyIds;
+    uint256 private policyIndex = 0;
+
+    // 👤 Patient sends request
+    function sendPolicyRequest(
+        string memory requestDate,
+        uint256 patientId,
+        uint256 policyId
+    ) public {
+        policyIndex++;
+        policyIds.push(policyIndex);
+
+        policyRequests[policyIndex] = PolicyRequest(
+            requestDate,
+            "Pending",
+            patientId,
+            policyId
+        );
+    }
+
+    // 🏢 Insurance company updates status
+    function updatePolicyStatus(
+        uint256 requestId,
+        string memory newStatus
+    ) public {
+        policyRequests[requestId].status = newStatus;
+    }
+
+    // ✅ View single policy request
+    function getPolicyRequest(uint256 requestId)
+        public
+        view
+        returns (
+            string memory,
+            string memory,
+            uint256,
+            uint256
+        )
+    {
+        PolicyRequest memory request = policyRequests[requestId];
+
+        return (
+            request.requestDate,
+            request.status,
+            request.patientId,
+            request.policyId
+        );
+    }
+
+    // ✅ View all policy request IDs
+    function getAllPolicyRequestIds()
+        public
+        view
+        returns (uint256[] memory)
+    {
+        return policyIds;
+    }
+}

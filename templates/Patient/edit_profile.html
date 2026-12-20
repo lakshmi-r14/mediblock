@@ -1,0 +1,222 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{#   #}
+{#</head>#}
+{#<body>#}
+{##}
+{#{% extends 'Patient/home_patient.html' %}#}
+{#{% block body %}#}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">Signup</h2>#}
+{#                <form action="/myapp/Patient_edit_profile_post/" method="post" enctype="multipart/form-data">#}
+{#                    {% csrf_token %}#}
+{#                <input type="hidden" name="id" value="{{ data.id }}">#}
+{#                    <div class="form-group">#}
+{#                        <label for="Name">Name</label>#}
+{#                        <input type="text" class="form-control" name="name" placeholder="Enter your name" required value="{{ data.Name }}">#}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="email">Email</label>#}
+{#                        <input type="text" class="form-control" name="email" placeholder="Enter your Email" required value="{{ data.Email }}">#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Phone">Phone</label>#}
+{#                        <input type="text" class="form-control" name="Phone"  required value="{{ data.Phone }}">#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Photo">Photo</label>#}
+{#                        <img src="{{ data.Photo }}" height="100" width="100">#}
+{#                        <input type="file" class="form-control" name="Photo">#}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="Aadhar">Aadhar Number</label>#}
+{#                        <input type="number" class="form-control" name="Aadhar"  placeholder="Aadhar" required value="{{ data.Aadhar }}">#}
+{#                    </div>#}
+{#                          <div class="row mb-3">#}
+{#                        <label class="col-sm-2 ">Gender</label>#}
+{#                        <div class="col-sm-8">#}
+{#                          <div class="form-check form-check-inline">#}
+{#                            <input class="form-check-input" type="radio" name="gender" value="Male" id="male" {% if data.Gender == 'Male' %} checked{% endif %} required>#}
+{#                            <label class="form-check-label" for="male">Male</label>#}
+{#                          </div><br>#}
+{#                          <div class="form-check form-check-inline">#}
+{#                            <input class="form-check-input" type="radio" name="gender" value="Female" id="female" {% if data.Gender == 'Female' %} checked{% endif %} required>#}
+{#                            <label class="form-check-label" for="female">Female</label>#}
+{#                          </div><br>#}
+{#                            <div class="form-check form-check-inline">#}
+{#                            <input class="form-check-input" type="radio" name="gender" value="Other" id="Other" {% if data.Gender == 'Other' %} checked{% endif %} required>#}
+{#                            <label class="form-check-label" for="Other">Other</label>#}
+{#                          </div><br>#}
+{#                        </div>#}
+{#                      <div class="form-group">#}
+{#                        <label for="DOB">DOB</label>#}
+{#                        <input type="date" class="form-control" id="DOB"  placeholder="Enter your Dob" name="DOB" required value="{{ data.Dob|date:'Y-m-d' }}">#}
+{#                    </div>#}
+{##}
+{#<div class="form-group">#}
+{#                        <label for="Pin">Pin</label>#}
+{#                        <input type="text" class="form-control" name="pin" placeholder="Enter your Pin code" required value="{{ data.Pin }}">#}
+{#                    </div>#}
+{#                     <div class="form-group">#}
+{#                        <label for="Pin">Place</label>#}
+{#                        <input type="text" class="form-control" name="place" placeholder="Enter your Place" required value="{{ data.Place }}">#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="post">Post</label>#}
+{#                        <input type="text" class="form-control" name="post" placeholder="Enter your post" required value="{{ data.Post }}">#}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for=District>District</label>#}
+{#                        <input type="text" class="form-control" name="district" placeholder="Enter your district" required value="{{ data.District }}">#}
+{#                    </div>#}
+{#  <div class="form-group">#}
+{##}
+{##}
+{#                    <button type="submit" class="btn btn-primary btn-block">submit</button>#}
+{#                </form>#}
+{##}
+{#            <div class="text-center mt-3">Already have an account?#}
+{#                    <a href="login.html">Login</a>#}
+{#                </div>#}
+{#    </div>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+{% extends 'Patient/home_patient.html' %}
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0">Edit Your Profile</h3>
+                    <p class="small opacity-75 mb-0">Keep your information up to date</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form action="/myapp/Patient_edit_profile_post/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ data.id }}">
+
+                        <div class="mb-4">
+                            <h5 class="text-primary border-bottom pb-2 mb-3"><i class="fas fa-user-circle mr-2"></i>Personal Details</h5>
+
+                            <div class="text-center mb-4">
+                                <div class="position-relative d-inline-block">
+                                    <img src="{{ data.Photo }}" class="rounded-circle img-thumbnail shadow-sm" style="width: 100px; height: 100px; object-fit: cover;">
+                                    <div class="mt-2">
+                                        <label class="btn btn-sm btn-outline-secondary">
+                                            Change Photo <input type="file" name="Photo" hidden>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">Full Name</label>
+                                    <input type="text" class="form-control" name="name" required value="{{ data.Name }}">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">Email Address</label>
+                                    <input type="email" class="form-control" name="email" required value="{{ data.Email }}">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">Phone Number</label>
+                                    <input type="text" class="form-control" name="Phone" required value="{{ data.Phone }}">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">Date of Birth</label>
+                                    <input type="date" class="form-control" name="DOB" required value="{{ data.Dob|date:'Y-m-d' }}">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="font-weight-bold small d-block">Gender</label>
+                                <div class="btn-group btn-group-toggle d-flex" data-toggle="buttons">
+                                    <label class="btn btn-outline-primary flex-fill {% if data.Gender == 'Male' %}active{% endif %}">
+                                        <input type="radio" name="gender" value="Male" {% if data.Gender == 'Male' %}checked{% endif %}> Male
+                                    </label>
+                                    <label class="btn btn-outline-primary flex-fill {% if data.Gender == 'Female' %}active{% endif %}">
+                                        <input type="radio" name="gender" value="Female" {% if data.Gender == 'Female' %}checked{% endif %}> Female
+                                    </label>
+                                    <label class="btn btn-outline-primary flex-fill {% if data.Gender == 'Other' %}active{% endif %}">
+                                        <input type="radio" name="gender" value="Other" {% if data.Gender == 'Other' %}checked{% endif %}> Other
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="text-primary border-bottom pb-2 mb-3"><i class="fas fa-map-marker-alt mr-2"></i>Location & ID</h5>
+
+                            <div class="form-group">
+                                <label class="font-weight-bold small">Aadhar Number</label>
+                                <input type="number" class="form-control" name="Aadhar" required value="{{ data.Aadhar }}">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">District</label>
+                                    <input type="text" class="form-control" name="district" required value="{{ data.District }}">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">Place</label>
+                                    <input type="text" class="form-control" name="place" required value="{{ data.Place }}">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">Post</label>
+                                    <input type="text" class="form-control" name="post" required value="{{ data.Post }}">
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label class="font-weight-bold small">PIN Code</label>
+                                    <input type="text" class="form-control" name="pin" required value="{{ data.Pin }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg shadow-sm mt-4">Save Changes</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <a href="/myapp/Patient_home" class="text-muted small">Cancel and go back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    .form-control { border-radius: 8px; padding: 12px; border: 1px solid #dee2e6; }
+    .form-control:focus { box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15); }
+    .btn-lg { padding: 12px; font-weight: 600; border-radius: 8px; }
+    .opacity-75 { opacity: 0.75; }
+</style>
+{% endblock %}

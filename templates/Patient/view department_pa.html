@@ -1,0 +1,184 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Data Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#{% extends 'Patient/home_patient.html' %}#}
+{#{% block body %}#}
+{##}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Register Doctors</h2>#}
+{#    <table id="complaintTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Name</th>#}
+{#          <th>HeadOfDepartment</th>#}
+{#          <th>Description</th>#}
+{##}
+{#            <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#      {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.Name }}</td>#}
+{#          <td>{{ i.HeadOfDepartment}}</td>#}
+{#          <td>{{ i.Description}}</td>#}
+{#          <td>#}
+{#              <a href="/myapp/patient_hospital_viewdoctor_get/{{ i.id }}#c" class="btn btn-primary">doctor</a>#}
+{#          </td>#}
+{##}
+{##}
+{#        </tr>#}
+{#{% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#{% endblock %}#}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{% extends 'Patient/home_patient.html' %}
+{% block body %}
+
+<style>
+    .dept-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        background: #fff;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(0, 86, 179, 0.08);
+    }
+    .dept-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 86, 179, 0.15);
+    }
+    .dept-icon-bg {
+        width: 60px;
+        height: 60px;
+        background: #e7f1ff;
+        color: #0056b3;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+    .hod-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6c757d;
+        font-weight: 700;
+        margin-bottom: 2px;
+    }
+    .hod-name {
+        color: #0056b3;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    .dept-description {
+        font-size: 0.9rem;
+        color: #555;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+    .btn-view-doctors {
+        background-color: #0056b3;
+        border: none;
+        border-radius: 10px;
+        padding: 10px;
+        font-weight: 600;
+        width: 100%;
+        transition: 0.3s;
+    }
+    .btn-view-doctors:hover {
+        background-color: #004494;
+        box-shadow: 0 4px 12px rgba(0, 86, 179, 0.2);
+    }
+    .page-title {
+        color: #002d5c;
+        font-weight: 800;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .page-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px;
+        height: 4px;
+        background: #0056b3;
+        border-radius: 2px;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="page-title">Hospital Departments</h2>
+        <div class="text-muted small">Showing {{ data|length }} Specialist Areas</div>
+    </div>
+
+<input type="hidden" name="hid" value="{{ data.HOSPITAL.id }}">
+
+    <div class="row g-4">
+        {% for i in data %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card dept-card p-4">
+                <div class="dept-icon-bg">
+                    <i class="fas fa-clinic-medical"></i>
+                </div>
+
+                <h4 class="fw-bold text-dark mb-3">{{ i.Name }}</h4>
+
+                <div class="hod-label">Head of Dept</div>
+                <div class="hod-name">
+                    <i class="fas fa-user-md me-2"></i>{{ i.HeadOfDepartment }}
+                </div>
+
+                <p class="dept-description">
+                    {{ i.Description }}
+                </p>
+
+                <div class="mt-auto">
+                    <a href="/myapp/patient_hospital_viewdoctor_get/{{ i.id }}/{{ i.HOSPITAL.id }}#c" class="btn btn-primary btn-view-doctors text-white text-decoration-none d-block text-center">
+                        <i class="fas fa-stethoscope me-2"></i>View Doctors
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="text-muted">
+                <i class="fas fa-folder-open fa-3x mb-3"></i>
+                <p>No departments found at this time.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

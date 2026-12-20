@@ -1,0 +1,208 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#{% extends 'hospital/hospital_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">View Profile</h2>#}
+{#                <form>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Name">Name</label>#}
+{#                        {{ data.Name }}#}
+{##}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="email">Email</label>#}
+{#                        {{ data.Email }}#}
+{#                    </div>#}
+{#                     <div class="form-group">#}
+{#                        <label for="phone">Phone</label>#}
+{#                        {{ data.Phone }}#}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="Photo">Photo</label>#}
+{#                        <img src="{{ data.Photo }}" height="90" width="90">#}
+{##}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Pin">Pin</label>#}
+{#                        {{ data.Pin }}#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Place">Place</label>#}
+{#                         {{ data.Place }}#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="post">Post</label>#}
+{#                         {{ data.Post }}#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for=District>District</label>#}
+{#                        {{ data.District }}#}
+{#                    </div>#}
+{#                                        <a href="/myapp/hospital_editprofile_get/" class="btn btn-primary btn-block">Edit</a>#}
+{##}
+{#                </form>#}
+{##}
+{##}
+{#    </div>#}
+{#        </div>#}
+{#    </div>#}
+{#{% endblock %}#}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e6f4f9, #ffffff);
+    }
+
+    .profile-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        padding: 40px;
+        margin-top: 60px;
+        border-top: 6px solid #17a2b8;
+    }
+
+    .profile-title {
+        font-weight: 600;
+        color: #0c5460;
+        margin-bottom: 30px;
+    }
+
+    .profile-label {
+        font-weight: 600;
+        color: #17a2b8;
+    }
+
+    .profile-value {
+        color: #444;
+        margin-bottom: 15px;
+    }
+
+    .profile-img {
+        border-radius: 50%;
+        border: 4px solid #17a2b8;
+        padding: 5px;
+        background: #f8f9fa;
+        object-fit: cover;
+    }
+
+    .btn-edit {
+        background: #17a2b8;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-edit:hover {
+        background: #138496;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="profile-card text-center">
+
+                <h3 class="profile-title">🏥 Hospital Profile</h3>
+
+                <div class="mb-4">
+                    <img src="{{ data.Photo }}" height="120" width="120" class="profile-img">
+                </div>
+
+                <div class="row text-left">
+                    <div class="col-md-6">
+                        <p class="profile-label">Name</p>
+                        <p class="profile-value">{{ data.Name }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="profile-label">Email</p>
+                        <p class="profile-value">{{ data.Email }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="profile-label">Phone</p>
+                        <p class="profile-value">{{ data.Phone }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="profile-label">Pin Code</p>
+                        <p class="profile-value">{{ data.Pin }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="profile-label">Place</p>
+                        <p class="profile-value">{{ data.Place }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="profile-label">Post</p>
+                        <p class="profile-value">{{ data.Post }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="profile-label">District</p>
+                        <p class="profile-value">{{ data.District }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="profile-label">NABHCertificate</p>
+                        <p class="profile-value">   <a href="{{ data.NABHCertificate }}" target="_blank">
+            View Certificate
+        </a>
+
+
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="profile-label">EstablishmentYear</p>
+                        <p class="profile-value">
+                            {{ data.EstablishmentYear }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="profile-label">HospitalType</p>
+                        <p class="profile-value">{{ data.HospitalType }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="profile-label">NABHAccreditationNo</p>
+                        <p class="profile-value">{{ data.NABHAccreditationNo }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/myapp/hospital_editprofile_get/" class="btn btn-edit text-white">
+                        ✏ Edit Profile
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

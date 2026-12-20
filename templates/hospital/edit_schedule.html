@@ -1,0 +1,192 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#{% extends 'hospital/hospital_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">Edit Schedule</h2>#}
+{#                <form action="/myapp/hospital_editshedule_post/" method="post" enctype="multipart/form-data">#}
+{#                    {% csrf_token %}#}
+{#                <input type="hidden" value="{{ data.id }}" name="id">#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="From_time">From time</label>#}
+{#                        <input type="time" class="form-control" value="{{ data.From_time }}" id="From_time" name="From_time"  required>#}
+{#                    </div>#}
+{#                     <div class="form-group">#}
+{#                        <label for="To_time">To_time</label>#}
+{#                        <input type="time" class="form-control" value="{{ data.To_time }}" id="To_time" name="To_time"  required>#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Day">Day</label>#}
+{#                        <input type="text" class="form-control" value="{{ data.Day }}"id="Day" name="Day"  required>#}
+{#                    </div><div class="form-group">#}
+{#                        <label for="Date">Date</label>#}
+{#                        <input type="date" class="form-control"  value="{{ data.Date }}"id="Date" name="Date"  required>#}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="Doctor">Doctor</label>#}
+{#                        <select name="Doctor">#}
+{#                            {% for i in data1  %}#}
+{##}
+{#                            <option {% if data.DOCTOR.id == i.id %} selected {% endif %}value="{{ i.id }}">{{ i.Name }}</option>#}
+{#                            {% endfor %}#}
+{##}
+{##}
+{#                        </select>#}
+{#                    </div>#}
+{##}
+{#                    <button type="Signup" class="btn btn-primary btn-block">Add</button>#}
+{#                </form>#}
+{##}
+{##}
+{#    </div>#}
+{#        </div>#}
+{#    </div>#}
+{#{% endblock %}#}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<style>
+    .edit-schedule-card {
+        max-width: 550px;
+        margin: 3rem auto;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 86, 179, 0.1);
+        background: #fff;
+        overflow: hidden;
+    }
+    .card-header-edit {
+        background: linear-gradient(45deg, #0056b3, #007bff);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    .card-header-edit i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #ffca28; /* Warning/Edit yellow icon */
+    }
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px 15px;
+        border: 1px solid #dee2e6;
+    }
+    .form-control:focus {
+        border-color: #0056b3;
+        box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+    }
+    .time-slot-group {
+        background: #f0f7ff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border: 1px dashed #007bff;
+    }
+    .btn-update {
+        background: #0056b3;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn-update:hover {
+        background: #004494;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="container">
+    <div class="edit-schedule-card">
+        <div class="card-header-edit">
+            <i class="fas fa-edit"></i>
+            <h4 class="mb-0">Update Schedule</h4>
+            <p class="small mb-0 opacity-75">Modifying schedule ID: #{{ data.id }}</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+            <form action="/myapp/hospital_editshedule_post/" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" value="{{ data.id }}" name="id">
+
+                <div class="mb-4">
+                    <label class="form-label">Doctor Assigned</label>
+                    <select name="Doctor" class="form-select form-control" required>
+                        {% for i in data1 %}
+                        <option {% if data.DOCTOR.id == i.id %} selected {% endif %} value="{{ i.id }}">
+                            Dr. {{ i.Name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" value="{{ data.Date }}" name="Date" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Day</label>
+                        <select name="Day" class="form-select form-control" required>
+                            {% with days="Monday Tuesday Wednesday Thursday Friday Saturday Sunday" %}
+                            {% for day in days.split %}
+                            <option value="{{ day }}" {% if data.Day == day %} selected {% endif %}>{{ day }}</option>
+                            {% endfor %}
+                            {% endwith %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="time-slot-group">
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label">Shift Starts</label>
+                            <input type="time" class="form-control" value="{{ data.From_time }}" name="From_time" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Shift Ends</label>
+                            <input type="time" class="form-control" value="{{ data.To_time }}" name="To_time" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-update shadow-sm">
+                        Save Changes
+                    </button>
+                    <a href="javascript:history.back()" class="btn btn-link btn-sm text-muted text-decoration-none">
+                        Cancel and Go Back
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

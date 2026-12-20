@@ -1,0 +1,221 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Appointment Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#{% extends 'hospital/hospital_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">View Appointment</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Date</th>#}
+{#          <th>Patient</th>#}
+{#          <th>Shedule</th>#}
+{#          <th>Status</th>#}
+{##}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{##}
+{#            {% for i in data %}#}
+{##}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.Date }}</td>#}
+{#          <td>{{ i.PATIENT.Name }}</td>#}
+{#          <td>{{ i.SCHEDULE.From_time }} - {{ i.SCHEDULE.To_time }}</td>#}
+{##}
+{##}
+{#          <td>#}
+{#            {% if i.Status == "Pending"%}#}
+{#              <a href="/myapp/hospital_approved_appointment_get/{{ i.id }}" class="btn btn-success">Approval</a>#}
+{#              <a href="/myapp/hospital_reject_appointment_get/{{ i.id }}" class="btn btn-danger">Reject</a>#}
+{##}
+{#            {% elif i.Status == 'Approved' %}#}
+{#                <a href="/myapp/hospital_add_health_record_get/{{ i.PATIENT.id }}/{{ i.SCHEDULE.DOCTOR.id }}" class="btn btn-success">Health records</a>#}
+{##}
+{#            {% else %}#}
+{##}
+{##}
+{#            {{ i.Status }}#}
+{#            {% endif %}#}
+{#          </td>#}
+{#        </tr>#}
+{#      {% endfor %}#}
+{##}
+{##}
+{##}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#{% endblock %}#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <h2 class="mb-0 fw-bold text-primary">
+            <i class="bi bi-calendar2-check me-2"></i>Appointments
+        </h2>
+
+        <div class="d-flex gap-2">
+            <span class="badge bg-light text-dark border px-3 py-2">
+                Total: {{ data|length }}
+            </span>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="appointmentsTable" class="table table-hover table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center">#</th>
+                            <th>Date</th>
+                            <th>Patient</th>
+                            <th>Time Slot</th>
+                            <th>Doctor</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for appt in data %}
+                        <tr>
+                            <td class="text-center fw-medium">{{ forloop.counter }}</td>
+                            <td>
+                                {{ appt.Date|date:"d M Y" }}
+                                <small class="text-muted d-block">
+                                    {{ appt.Date|date:"l" }}
+                                </small>
+                            </td>
+                            <td>
+                                <strong>{{ appt.PATIENT.Name|default:"—" }}</strong>
+                                {% if appt.PATIENT.Age or appt.PATIENT.Gender %}
+                                    <small class="text-muted d-block">
+                                        {% if appt.PATIENT.Age %}{{ appt.PATIENT.Age }} yrs{% endif %}
+                                        {% if appt.PATIENT.Gender %} • {{ appt.PATIENT.Gender }}{% endif %}
+                                    </small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <strong>{{ appt.SCHEDULE.From_time|time:"H:i" }} – {{ appt.SCHEDULE.To_time|time:"H:i" }}</strong>
+                                {% if appt.SCHEDULE.DOCTOR %}
+                                    <small class="text-muted d-block">
+                                        Dr. {{ appt.SCHEDULE.DOCTOR.Name }}
+                                    </small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if appt.SCHEDULE.DOCTOR %}
+                                    Dr. {{ appt.SCHEDULE.DOCTOR.Name }}
+                                    <small class="text-muted d-block">
+                                        {{ appt.SCHEDULE.DOCTOR.Specialization|default:"—" }}
+                                    </small>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if appt.Status == "Pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif appt.Status == "Approved" %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% elif appt.Status == "Rejected" %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% elif appt.Status == "Completed" %}
+                                    <span class="badge bg-info">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ appt.Status }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    {% if appt.Status == "Pending" %}
+                                        <a href="/myapp/hospital_approved_appointment_get/{{ appt.id }}"
+                                           class="btn btn-outline-success"
+                                           title="Approve">
+                                            <i class="bi bi-check-circle"></i>
+                                        </a>
+                                        <a href="/myapp/hospital_reject_appointment_get/{{ appt.id }}"
+                                           class="btn btn-outline-danger"
+                                           title="Reject"
+                                           onclick="return confirm('Reject this appointment?');">
+                                            <i class="bi bi-x-circle"></i>
+                                        </a>
+                                    {% elif appt.Status == "Approved" %}
+                                        <a href="/myapp/hospital_add_health_record_get/{{ appt.PATIENT.id }}/{{ appt.SCHEDULE.DOCTOR.id }}"
+                                           class="btn btn-outline-primary"
+                                           title="Add Health Record">
+                                            <i class="bi bi-journal-plus"></i> Record
+                                        </a>
+                                    {% else %}
+                                        <button class="btn btn-outline-secondary btn-sm disabled" disabled>
+                                            No action
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+
+
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DataTables -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#appointmentsTable').DataTable({
+            responsive: true,
+            pageLength: 10,
+            lengthMenu: [5, 10, 15, 25, 50],
+            order: [[1, 'desc']],           // Newest appointments first
+            language: {
+                search: "_INPUT_",
+                searchPlaceholder: "Search patient, doctor, date...",
+                lengthMenu: "Show _MENU_ appointments",
+                emptyTable: "No appointments available"
+            },
+            columnDefs: [
+                { orderable: false, targets: [6] }  // Disable sort on Actions
+            ]
+        });
+    });
+</script>
+
+{% endblock %}

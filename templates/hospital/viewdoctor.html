@@ -1,0 +1,182 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Data Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#{% extends 'hospital/hospital_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Register Doctors</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Name</th>#}
+{#          <th>Qualification</th>#}
+{#          <th>Qualification_certificate</th>#}
+{#          <th>Specialisation</th>#}
+{#          <th>Experience</th>#}
+{#          <th>Phone</th>#}
+{#          <th>Gender</th>#}
+{#          <th>Email</th>#}
+{#          <th>DOB</th>#}
+{#          <th>Place</th>#}
+{#          <th>Photo</th>#}
+{##}
+{#            <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#      {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>#}
+{#                  <a href='/myapp/doctor_profile/{{i.id}}'>{{ i.Name }}</a>#}
+{##}
+{#              </td>#}
+{#          <td>{{ i.Qualification}}</td>#}
+{#          <td>{{ i.Qualification_certificate}}</td>#}
+{#          <td>{{ i.Specialisation }}</td>#}
+{#          <td>{{ i.Experience }}</td>#}
+{#          <td>{{ i.Phone }}</td>#}
+{#          <td>{{ i.Gender }}</td>#}
+{#          <td>{{ i.Email }}</td>#}
+{#          <td>{{ i.Dob }}</td>#}
+{#          <td>{{ i.Place }}<br>#}
+{#          {{ i.Pin }}<br>#}
+{#            {{ i.Post }}<br>#}
+{#                      {{ i.District }}</td>#}
+{##}
+{#            <td><img src="{{ i.Photo }}" width="50"/> </td>#}
+{#          <td>#}
+{#              <a href="/myapp/hospital_editdoctor/{{ i.id }}" class="btn btn-primary">Edit</a>#}
+{#              <a href="/myapp/hospital_delete_doctor/{{ i.id }}" class="btn btn-danger">Delete</a>#}
+{#          </td>#}
+{##}
+{##}
+{#        </tr>#}
+{#{% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#{% endblock %}#}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<style>
+    .table-container {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 86, 179, 0.1);
+    }
+    .table thead {
+        background-color: #0056b3;
+        color: white;
+    }
+    .dr-thumb {
+        width: 45px;
+        height: 45px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #e7f1ff;
+    }
+    .btn-action {
+        border-radius: 20px;
+        padding: 5px 15px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    .spec-text {
+        color: #0056b3;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    .dept-label {
+        font-size: 0.75rem;
+        color: #6c757d;
+        display: block;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="table-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary fw-bold mb-0">Registered Doctors</h2>
+            <span class="badge bg-primary rounded-pill">{{ data|length }} Total</span>
+        </div>
+
+        <div class="table-responsive">
+            <table id="registrationTable" class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th class="border-0">Doctor</th>
+                        <th class="border-0">Department & Specialisation</th>
+                        <th class="border-0 text-center">Contact</th>
+                        <th class="border-0 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for i in data %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="{{ i.Photo }}" class="dr-thumb me-3" alt="Doctor">
+                                <div>
+                                    <a href='/myapp/doctor_profile/{{i.id}}' class="text-decoration-none fw-bold text-dark">
+                                        {{ i.Name }}
+                                    </a>
+                                    <small class="text-muted d-block">{{ i.Qualification }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="dept-label">{{ i.DEPARTMENT.Department_name }}</span>
+                            <span class="spec-text">{{ i.Specialisation }}</span>
+                        </td>
+
+                        <td class="text-center">
+                            <small class="d-block fw-medium">{{ i.Phone }}</small>
+                            <small class="text-muted">{{ i.Email }}</small>
+                        </td>
+
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="/myapp/hospital_editdoctor/{{ i.id }}" class="btn btn-primary btn-action shadow-sm">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="/myapp/hospital_delete_doctor/{{ i.id }}"
+                                   class="btn btn-outline-danger btn-action"
+                                   onclick="return confirm('Are you sure you want to remove this doctor?')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

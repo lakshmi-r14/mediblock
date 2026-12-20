@@ -1,0 +1,183 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Data Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+<body>
+{% extends 'Patient/home_patient.html' %}
+{% block body %}
+
+  <div class="container mt-5">
+    <h2 class="mb-4"> Appointment</h2>
+    <table id="complaintTable" class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>From_time</th>
+          <th>To_time</th>
+
+        </tr>
+      </thead>
+      <tbody>
+      {% for i in data %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ i.Date }}</td>
+          <td>{{ i.Status}}</td>
+          <td>{{ i.SCHEDULE.From_time }}</td>
+          <td>{{ i.SCHEDULE.To_time }}</td>
+        </tr>
+{% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+  <!-- Scripts -->
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+
+{##}
+{#{% extends 'Patient/home_patient.html' %}#}
+{#{% block body %}#}
+{##}
+{#<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">#}
+{##}
+{#<style>#}
+{#    .appointment-card {#}
+{#        border: none;#}
+{#        border-radius: 12px;#}
+{#        background: #fff;#}
+{#        transition: all 0.2s ease-in-out;#}
+{#        border-left: 5px solid #dee2e6; /* Default accent */#}
+{#    }#}
+{##}
+{#    /* Dynamic Border Colors based on Status */#}
+{#    .status-confirmed { border-left-color: #28a745; }#}
+{#    .status-pending { border-left-color: #ffc107; }#}
+{#    .status-cancelled { border-left-color: #dc3545; }#}
+{#    .status-completed { border-left-color: #007bff; }#}
+{##}
+{#    .status-badge {#}
+{#        font-size: 0.75rem;#}
+{#        font-weight: 700;#}
+{#        padding: 5px 12px;#}
+{#        border-radius: 50px;#}
+{#        text-transform: uppercase;#}
+{#    }#}
+{##}
+{#    .date-box {#}
+{#        background: #f8f9fa;#}
+{#        border-radius: 10px;#}
+{#        min-width: 80px;#}
+{#        padding: 10px;#}
+{#        text-align: center;#}
+{#    }#}
+{##}
+{#    .time-text {#}
+{#        color: #495057;#}
+{#        font-weight: 600;#}
+{#        font-size: 0.95rem;#}
+{#    }#}
+{##}
+{#    .label-muted {#}
+{#        font-size: 0.75rem;#}
+{#        color: #adb5bd;#}
+{#        text-transform: uppercase;#}
+{#        margin-bottom: 2px;#}
+{#        display: block;#}
+{#    }#}
+{#</style>#}
+{##}
+{#<div class="container py-5">#}
+{#    <div class="row mb-4 align-items-center">#}
+{#        <div class="col-md-6">#}
+{#            <h2 class="fw-bold"><i class="far fa-calendar-check text-primary me-2"></i>My Appointments</h2>#}
+{#            <p class="text-muted">Track the status of your upcoming and past consultations.</p>#}
+{#        </div>#}
+{#        <div class="col-md-6 text-md-end">#}
+{#            <button class="btn btn-outline-primary btn-sm" onclick="window.print()">#}
+{#                <i class="fas fa-print me-2"></i>Download History#}
+{#            </button>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <div class="row">#}
+{#        <div class="col-lg-10 mx-auto">#}
+{#            {% for i in data %}#}
+{#            <div class="card appointment-card shadow-sm mb-3#}
+{#                {% if i.Status == 'Confirmed' %}status-confirmed#}
+{#                {% elif i.Status == 'Pending' %}status-pending#}
+{#                {% elif i.Status == 'Cancelled' %}status-cancelled#}
+{#                {% else %}status-completed{% endif %}">#}
+{##}
+{#                <div class="card-body p-4">#}
+{#                    <div class="row align-items-center">#}
+{#                        <div class="col-md-2 border-end text-center d-none d-md-block">#}
+{#                            <span class="label-muted">Appointment</span>#}
+{#                            <div class="date-box mt-2 mx-auto">#}
+{#                                <h4 class="mb-0 fw-bold text-dark">{{ i.Date|date:"d" }}</h4>#}
+{#                                <small class="text-uppercase text-muted">{{ i.Date|date:"M" }}</small>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-6 ps-md-4">#}
+{#                            <div class="d-flex align-items-center mb-1">#}
+{#                                <span class="time-text me-3">#}
+{#                                    <i class="far fa-clock text-primary me-2"></i>{{ i.SCHEDULE.From_time }} - {{ i.SCHEDULE.To_time }}#}
+{#                                </span>#}
+{#                                <span class="d-md-none text-muted small fw-bold">{{ i.Date }}</span>#}
+{#                            </div>#}
+{#                            <div class="text-dark fw-bold">#}
+{#                                <i class="fas fa-user-md text-muted me-2"></i>Consultation with Doctor#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-2 text-center my-3 my-md-0">#}
+{#                            {% if i.Status == 'Confirmed' %}#}
+{#                                <span class="badge bg-success status-badge">Confirmed</span>#}
+{#                            {% elif i.Status == 'Pending' %}#}
+{#                                <span class="badge bg-warning text-dark status-badge">Pending</span>#}
+{#                            {% elif i.Status == 'Cancelled' %}#}
+{#                                <span class="badge bg-danger status-badge">Cancelled</span>#}
+{#                            {% else %}#}
+{#                                <span class="badge bg-primary status-badge">{{ i.Status }}</span>#}
+{#                            {% endif %}#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-2 text-md-end">#}
+{#                            {% if i.Status == 'Pending' %}#}
+{#                                <a href="/myapp/patient_delete_appointment/{{ i.id }}" class="btn btn-sm btn-outline-danger border-0">Cancel</a>#}
+{#                            {% else %}#}
+{#                                <button class="btn btn-sm btn-light border">Details</button>#}
+{#                            {% endif %}#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#            {% empty %}#}
+{#            <div class="text-center py-5">#}
+{#                <div class="mb-3"><i class="fas fa-calendar-times fa-4x text-light"></i></div>#}
+{#                <h5 class="text-muted">No appointments found.</h5>#}
+{#                <a href="/myapp/patient_view_hospitals#c" class="btn btn-primary mt-3">Book New Appointment</a>#}
+{#            </div>#}
+{#            {% endfor %}#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}

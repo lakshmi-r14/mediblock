@@ -1,0 +1,161 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Review </title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#{% extends 'Insurence/insurance_home.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Review</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>Slno</th>#}
+{#            <th>Date</th>#}
+{##}
+{#          <th>Patient</th>#}
+{#          <th>Review</th>#}
+{#          <th>Rating</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#        {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#                      <td>{{ i.Date }}</td>#}
+{##}
+{#          <td>{{ i.PATIENT.Name }}</td>#}
+{#          <td>{{ i.Review }}</td>#}
+{#          <td>{{ i.Rating }}</td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#        <!-- Add more rows dynamically from backend -->#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#{% endblock %}#}
+{#</html>#}
+{% extends 'Insurence/insurance_home.html' %}
+{% block body %}
+
+<!-- Bootstrap Icons for star ratings -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <h2 class="mb-0 fw-bold text-primary">
+            <i class="bi bi-chat-square-heart me-2"></i>Patient Reviews
+        </h2>
+
+        <!-- Optional: filter or stats -->
+        <div class="d-flex gap-2">
+            <span class="badge bg-light text-dark border px-3 py-2">
+                Total: {{ data|length }}
+            </span>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="reviewsTable" class="table table-hover table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center">#</th>
+                            <th>Date</th>
+                            <th>Patient</th>
+                            <th>Review</th>
+                            <th class="text-center">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for review in data %}
+                        <tr>
+                            <td class="text-center fw-medium">{{ forloop.counter }}</td>
+                            <td>
+                                {{ review.Date}}
+                                <small class="text-muted d-block">
+                                    {{ review.Date|time:"H:i" }}
+                                </small>
+                            </td>
+                            <td>
+                                <strong>{{ review.PATIENT.Name|default:"Anonymous" }}</strong>
+                                {% if review.PATIENT|default:"" %}
+                                    <small class="text-muted d-block">
+                                        ID: {{ review.PATIENT.id }}
+                                    </small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="text-truncate" style="max-width: 400px;" title="{{ review.Review }}">
+                                    {{ review.Review|truncatechars:120|default:"No review text" }}
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-1">
+                                    {% for i in "12345"|make_list %}
+                                        <i class="bi {% if forloop.counter <= review.Rating %}bi-star-fill text-warning{% else %}bi-star text-muted{% endif %}"></i>
+                                    {% endfor %}
+                                    <span class="ms-2 fw-bold text-dark">{{ review.Rating }} / 5</span>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-chat-square fs-1 d-block mb-3"></i>
+                                No reviews available yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DataTables Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#reviewsTable').DataTable({
+            responsive: true,
+            pageLength: 10,
+            lengthMenu: [5, 10, 15, 25, 50],
+            order: [[1, 'desc']],           // Sort by date descending by default
+            language: {
+                search: "_INPUT_",
+                searchPlaceholder: "Search reviews, patients...",
+                lengthMenu: "Show _MENU_ reviews",
+                emptyTable: "No reviews found"
+            },
+            columnDefs: [
+                { orderable: false, targets: [3, 4] }  // Disable sort on Review & Rating
+            ]
+        });
+    });
+</script>
+
+{% endblock %}

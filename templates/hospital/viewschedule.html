@@ -1,0 +1,205 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>View Appointment Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#{% extends 'hospital/hospital_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">View Schedule</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>From_time</th>#}
+{#          <th>To_time</th>#}
+{#          <th>Day</th>#}
+{#          <th>Date</th>#}
+{#          <th>DOCTOR</th>#}
+{#          <th></th>#}
+{#          <th></th>#}
+{##}
+{##}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#      {% for i in data %}#}
+{#        <tr>#}
+{#          <td>#}
+{#              {{ forloop.counter }}#}
+{#          </td>#}
+{#          <td>{{ i.From_time }}</td>#}
+{#          <td>{{ i.To_time }}</td>#}
+{#          <td>{{ i.Date }}</td>#}
+{#          <td>{{ i.Day }}</td>#}
+{#          <td>{{ i.DOCTOR.Name }}</td>#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#          <td>#}
+{#              <a href="/myapp/hospital_viewappointment_get/{{ i.id }}" class="btn btn-success">View Appointment</a>#}
+{#          </td>#}
+{#            <td>#}
+{#              <a href="/myapp/hospital_edit_shedule_get/{{ i.id }}" class="btn btn-success">Edit</a>#}
+{#              <a href="/myapp/hospital_delete_schedule/{{ i.id }}" class="btn btn-danger">Delete</a>#}
+{#          </td>#}
+{#        </tr>#}
+{#{% endfor %}#}
+{##}
+{##}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#{% endblock %}#}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{% extends 'hospital/hospital_home.html' %}
+{% block body %}
+
+<!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <h2 class="mb-0 fw-bold text-primary">
+            <i class="bi bi-calendar-check me-2"></i>Doctor Schedules
+        </h2>
+
+        <!-- Optional: Add New Schedule button -->
+        <a href="/myapp/hospital_shedule_get/" class="btn btn-success btn-lg rounded-pill shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> Add New Schedule
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="scheduleTable" class="table table-hover table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center">#</th>
+                            <th>From Time</th>
+                            <th>To Time</th>
+                            <th>Day</th>
+                            <th>Date</th>
+                            <th>Doctor</th>
+                            <th class="text-center">Appointments</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for slot in data %}
+                        <tr>
+                            <td class="text-center fw-medium">{{ forloop.counter }}</td>
+                            <td>
+                                <strong>{{ slot.From_time }}</strong>
+                            </td>
+                            <td>
+                                <strong>{{ slot.To_time }}</strong>
+                            </td>
+                            <td>
+                                {% if slot.Day %}
+                                    <span class="badge bg-info-subtle text-info">{{ slot.Day }}</span>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td>
+{#                                {% if slot.Date %}#}
+{#                                    {{ slot.Date }}#}
+                                    <small class="text-muted d-block">
+                                        {{ slot.Date}}
+                                    </small>
+{#                                {% else %}#}
+{#                                    —#}
+{#                                {% endif %}#}
+                            </td>
+                            <td>
+                                <strong>{{ slot.DOCTOR.Name|default:"—" }}</strong>
+                                {% if slot.DOCTOR.Specialization %}
+                                    <small class="text-muted d-block">
+                                        {{ slot.DOCTOR.Specialization }}
+                                    </small>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <a href="/myapp/hospital_viewappointment_get/{{ slot.id }}"
+                                   class="btn btn-sm btn-outline-success rounded-pill">
+                                    <i class="bi bi-eye me-1"></i> View
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a href="/myapp/hospital_edit_shedule_get/{{ slot.id }}"
+                                       class="btn btn-outline-primary"
+                                       title="Edit Schedule">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a href="/myapp/hospital_delete_schedule/{{ slot.id }}"
+                                       class="btn btn-outline-danger"
+                                       onclick="return confirm('Delete this schedule slot? All related appointments may be affected.');"
+                                       title="Delete Schedule">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-calendar-x fs-1 d-block mb-3"></i>
+                                No schedules found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DataTables Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#scheduleTable').DataTable({
+            responsive: true,
+            pageLength: 10,
+            lengthMenu: [5, 10, 15, 25, 50],
+            order: [[4, 'asc']],           // Default sort by Date
+            language: {
+                search: "_INPUT_",
+                searchPlaceholder: "Search doctor, date, time...",
+                lengthMenu: "Show _MENU_ slots",
+                emptyTable: "No schedules available"
+            },
+            columnDefs: [
+                { orderable: false, targets: [6, 7] }  // Disable sort on Actions & View columns
+            ]
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,226 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{#   #}
+{#</head>#}
+{#<body>#}
+{#{% extends 'Insurence/insurance_home.html' %}#}
+{#{% block body %}#}
+{##}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">Add Policy</h2>#}
+{#                <form action="/myapp/add_policies_post/" method="post" enctype="multipart/form-data">#}
+{#                    {% csrf_token %}#}
+{#                    <div class="form-group">#}
+{#                        <label for="Name">Name</label>#}
+{#                        <input type="text" class="form-control" id="Name" name="name" placeholder="Enter your name" required>#}
+{#                    </div>#}
+{#                     <div class="form-group">#}
+{#                        <label for="Purpose">Purpose</label>#}
+{#                        <input type="text" class="form-control" id="Purpose" name="Purpose" placeholder="Enter your Purpose" required>#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Claim_date">Claim Date</label>#}
+{#                        <input type="date" class="form-control" id="Claim_date" name="Claim_date" placeholder="Enter Claim Date" required>#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Claim_Amount">Claim Amount</label>#}
+{#                        <input type="text" class="form-control" id="Claim_Amount" name="Claim_Amount" placeholder="Enter Claim Amount" required>#}
+{#                    </div><div class="form-group">#}
+{#                        <label for="Policy_code">Policy_code</label>#}
+{#                        <input type="text" class="form-control" id="Policy_code" name="Policy_code" placeholder="Enter Policy_code" required>#}
+{#                    </div><div class="form-group">#}
+{#                        <label for="Claim_Amount">Terms_and_conditions</label>#}
+{#                        <input type="file" class="form-control" id="Terms_and_conditions" name="Terms_and_conditions" placeholder="Enter Terms_and_conditionst" required>#}
+{#                    </div>#}
+{##}
+{#                    <button type="Signup" class="btn btn-primary btn-block">Add</button>#}
+{#                </form>#}
+{##}
+{##}
+{#    </div>#}
+{#        </div>#}
+{#    </div>#}
+{#{% endblock %}#}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+{% extends 'Insurence/insurance_home.html' %}
+{% block body %}
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+
+      <!-- Messages -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-info-circle me-2"></i> {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="card-header bg-primary text-white text-center py-4">
+          <h3 class="mb-0 fw-semibold">
+            <i class="bi bi-plus-circle-fill me-2"></i> Add New Insurance Policy
+          </h3>
+          <p class="mb-0 mt-2 small opacity-75">Create a new policy for patients to view and request</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <form action="/myapp/add_policies_post/" method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <!-- Policy Name -->
+            <div class="form-floating mb-4">
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                name="name"
+                placeholder="Policy Name"
+                required
+              >
+              <label for="name">Policy Name</label>
+              <div class="invalid-feedback">Please enter a policy name.</div>
+            </div>
+
+            <!-- Purpose / Coverage -->
+            <div class="form-floating mb-4">
+              <textarea
+                class="form-control"
+                id="purpose"
+                name="Purpose"
+                placeholder="Describe coverage, benefits, exclusions..."
+                style="height: 120px;"
+                required
+              ></textarea>
+              <label for="purpose">Purpose / Coverage Details</label>
+              <div class="invalid-feedback">Please describe the purpose or coverage.</div>
+            </div>
+
+            <!-- Policy Code -->
+            <div class="form-floating mb-4">
+              <input
+                type="text"
+                class="form-control"
+                id="policy_code"
+                name="Policy_code"
+                placeholder="e.g. HEALTH-2025-001"
+                required
+              >
+              <label for="policy_code">Policy Code</label>
+              <div class="invalid-feedback">Please enter a unique policy code.</div>
+            </div>
+
+            <!-- Claim Amount -->
+            <div class="form-floating mb-4">
+              <input
+                type="number"
+                class="form-control"
+                id="claim_amount"
+                name="Claim_Amount"
+                placeholder="Maximum claim amount"
+                min="0"
+                step="0.01"
+                required
+              >
+              <label for="claim_amount">Maximum Claim Amount (₹)</label>
+              <div class="invalid-feedback">Please enter a valid amount.</div>
+            </div>
+
+            <!-- Claim Date (if this is policy validity/launch date) -->
+            <div class="form-floating mb-4">
+              <input
+                type="date"
+                class="form-control"
+                id="claim_date"
+                name="Claim_date"
+                required
+              >
+              <label for="claim_date">Policy Effective / Launch Date</label>
+              <div class="invalid-feedback">Please select a date.</div>
+            </div>
+
+            <!-- Terms & Conditions File -->
+            <div class="mb-4">
+              <label for="terms" class="form-label fw-semibold">Terms and Conditions (PDF / DOC)</label>
+              <input
+                type="file"
+                class="form-control"
+                id="terms"
+                name="Terms_and_conditions"
+                accept=".pdf,.doc,.docx"
+                required
+              >
+              <small class="form-text text-muted">Upload the official T&C document (max 5MB recommended)</small>
+              <div class="invalid-feedback">Please upload the terms and conditions file.</div>
+            </div>
+
+            <!-- Submit -->
+            <div class="d-grid mt-5">
+              <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                <i class="bi bi-plus-lg me-2"></i> Add Policy
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-footer bg-light text-center small text-muted py-3">
+          All new policies will be visible to patients after approval/review
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Bootstrap 5 client-side validation
+(function () {
+  'use strict';
+  const forms = document.querySelectorAll('form[novalidate]');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+
+  // Optional: Preview file name when selected
+  document.getElementById('terms')?.addEventListener('change', function(e) {
+    const fileName = e.target.files.length > 0 ? e.target.files[0].name : '';
+    this.nextElementSibling?.remove(); // remove old text if any
+    if (fileName) {
+      const small = document.createElement('small');
+      small.className = 'form-text text-success d-block mt-1';
+      small.textContent = 'Selected: ' + fileName;
+      this.parentNode.appendChild(small);
+    }
+  });
+})();
+</script>
+{% endblock %}

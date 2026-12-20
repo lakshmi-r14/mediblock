@@ -1,0 +1,184 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Signup Page</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#{% extends 'Patient/home_patient.html' %}#}
+{#{% block body %}#}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">View Profile</h2>#}
+{#                <form>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Name">Name</label>#}
+{#                        {{ data.Name }}#}
+{##}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="email">Email</label>#}
+{#                        {{ data.Email }}#}
+{#                    </div>#}
+{#                     <div class="form-group">#}
+{#                        <label for="phone">Phone</label>#}
+{#                        {{ data.Phone }}#}
+{#                    </div>#}
+{##}
+{#                    <div class="form-group">#}
+{#                        <label for="Photo">Photo</label>#}
+{#                        <img src="{{ data.Photo }}" height="90" width="90">#}
+{##}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Pin">Pin</label>#}
+{#                        {{ data.Pin }}#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="Place">Place</label>#}
+{#                         {{ data.Place }}#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for="post">Post</label>#}
+{#                         {{ data.Post }}#}
+{#                    </div>#}
+{#                    <div class="form-group">#}
+{#                        <label for=District>District</label>#}
+{#                        {{ data.District }}#}
+{#                    </div>#}
+{#                                        <a href="/myapp/Patient_edit_profile/{{ data.id }}#c" class="btn btn-primary btn-block">Edit</a>#}
+{##}
+{#                </form>#}
+{##}
+{##}
+{#    </div>#}
+{#        </div>#}
+{#    </div>#}
+{#{% endblock %}#}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+
+
+{% extends 'Patient/home_patient.html' %}
+
+{% block body %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+    .profile-card { border: none; border-radius: 15px; overflow: hidden; }
+    .profile-header {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        height: 120px;
+    }
+    .profile-img-container { margin-top: -60px; position: relative; }
+    .profile-img {
+        width: 120px; height: 120px;
+        object-fit: cover;
+        border: 5px solid #fff;
+        border-radius: 50%;
+        background-color: #fff;
+    }
+    .info-label { font-size: 0.8rem; font-weight: 700; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; }
+    .info-value { font-size: 1rem; color: #333; font-weight: 500; margin-bottom: 1.25rem; }
+    .card-footer { background-color: #fff; border-top: 1px solid #eee; }
+    .icon-badge {
+        width: 35px; height: 35px;
+        background: #eef2f7;
+        color: #007bff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        margin-right: 12px;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card profile-card shadow">
+                <div class="profile-header"></div>
+
+                <div class="card-body pt-0 px-4 px-md-5">
+                    <div class="text-center profile-img-container mb-4">
+                        <img src="{{ data.Photo }}" alt="Patient Photo" class="profile-img shadow">
+                        <h2 class="mt-3 mb-1 font-weight-bold">{{ data.Name }}</h2>
+                        <p class="text-muted"><i class="fas fa-envelope mr-2"></i>{{ data.Email }}</p>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-md-6">
+                            <h5 class="mb-4 text-primary font-weight-bold small text-uppercase">Contact Information</h5>
+
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="icon-badge"><i class="fas fa-phone"></i></div>
+                                <div>
+                                    <div class="info-label">Phone Number</div>
+                                    <div class="info-value">{{ data.Phone }}</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="icon-badge"><i class="fas fa-id-card"></i></div>
+                                <div>
+                                    <div class="info-label">Patient ID</div>
+                                    <div class="info-value">#PAT-00{{ data.id }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5 class="mb-4 text-primary font-weight-bold small text-uppercase">Location Details</h5>
+
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="icon-badge"><i class="fas fa-map-marker-alt"></i></div>
+                                <div>
+                                    <div class="info-label">Place & Post</div>
+                                    <div class="info-value">{{ data.Place }}, {{ data.Post }}</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="info-label">District</div>
+                                    <div class="info-value">{{ data.District }}</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="info-label">PIN Code</div>
+                                    <div class="info-value">{{ data.Pin }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer p-4">
+                    <div class="row">
+                        <div class="col-md-6 offset-md-3">
+                            <a href="/myapp/Patient_edit_profile/{{ data.id }}#c" class="btn btn-primary btn-block btn-lg shadow-sm">
+                                <i class="fas fa-user-edit mr-2"></i> Edit Profile Information
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="/myapp/Patient_home" class="text-muted small font-weight-bold">
+                    <i class="fas fa-arrow-left mr-1"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Complaint Data Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#{% extends 'Patient/home_patient.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Complaint</h2>#}
+{#    <table id="complaintTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>Slno</th>#}
+{#                        <th>Date</th>#}
+{##}
+{#          <th>Complaint</th>#}
+{#          <th>Reply</th>#}
+{#          <th>Status</th>#}
+{##}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#        <!-- Sample Data Row -->#}
+{#        {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#                      <td>{{ i.Date }}</td>#}
+{##}
+{#          <td>{{ i.Complaint }}</td>#}
+{#          <td>{{ i.Reply }}</td>#}
+{#          <td>{{ i.Status }}</td>#}
+{##}
+{##}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#        <!-- Add more rows dynamically from backend -->#}
+{#      </tbody>#}
+{#    </table>#}
+{#      <a href="/myapp/patient_sent_complaint/" class="btn btn-primary" style="margin-left: 45%">Send New Complaint</a>#}
+{#  </div>#}
+{#{% endblock %}#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#{% endblock %}#}
+{#</html>#}
+
+{% extends 'Patient/home_patient.html' %}
+{% block body %}
+
+<div class="container mt-5 mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <h2 class="mb-0 fw-semibold text-primary">
+      <i class="bi bi-chat-square-text me-2"></i> My Complaints
+    </h2>
+    <a href="/myapp/patient_sent_complaint/" class="btn btn-primary btn-lg shadow-sm">
+      <i class="bi bi-plus-circle me-2"></i> Send New Complaint
+    </a>
+  </div>
+
+  <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table id="complaintTable" class="table table-hover table-striped align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col" class="ps-4">#</th>
+              <th scope="col">Date</th>
+              <th scope="col">Complaint</th>
+              <th scope="col">Reply</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td class="ps-4 fw-medium">{{ forloop.counter }}</td>
+              <td>{{ i.Date }}</td>
+              <td class="text-wrap">{{ i.Complaint|default:"—" }}</td>
+              <td class="text-wrap">{{ i.Reply|default:"No reply yet" }}</td>
+              <td>
+                {% if i.Status == "Resolved" or i.Status == "Closed" %}
+                  <span class="badge bg-success-subtle text-success px-3 py-2 fw-semibold">{{ i.Status }}</span>
+                {% elif i.Status == "In Progress" %}
+                  <span class="badge bg-warning-subtle text-warning px-3 py-2 fw-semibold">{{ i.Status }}</span>
+                {% elif i.Status == "Replied" %}
+                  <span class="badge bg-info-subtle text-info px-3 py-2 fw-semibold">{{ i.Status }}</span>
+                {% else %}
+                  <span class="badge bg-danger-subtle text-danger px-3 py-2 fw-semibold">{{ i.Status|default:"Open" }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center py-5 text-muted fst-italic">
+                No complaints found. Feel free to send a new one!
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Optional footer -->
+    <div class="card-footer bg-light text-end small text-muted">
+      Showing all your submitted complaints • Last updated: {{ today|date:"d M Y" }}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- jQuery (required by DataTables) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+
+<!-- Bootstrap Icons (optional but nice) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<script>
+  $(document).ready(function () {
+    $('#complaintTable').DataTable({
+      responsive: true,
+      pageLength: 10,
+      lengthMenu: [5, 10, 15, 25, 50],
+      language: {
+        search: "_INPUT_",
+        searchPlaceholder: "Search complaints..."
+      },
+      columnDefs: [
+        { orderable: false, targets: 3 } // disable sorting on Reply column if it's long text
+      ]
+    });
+  });
+</script>
+{% endblock %}

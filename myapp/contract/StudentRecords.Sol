@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract StudentRecords {
+    struct Student {
+        string name;
+        uint256 marks;
+    }
+    mapping(uint256 => Student) private students;
+    uint256[] private studentIds; // Track IDs
+    // Add student and track ID
+
+    uint256 private index_student=0;
+
+    function addStudent( string memory name, uint256 marks) public {
+        index_student=index_student+1;
+        studentIds.push(index_student);
+        students[index_student] = Student(name, marks);
+    }
+    // Get single student
+    function getStudent(uint256 id) public view returns (string memory, uint256) {
+        Student memory student = students[id];
+        return (student.name, student.marks);
+    }
+    // Get all student IDs
+    function getAllStudentIds() public view returns (uint256[] memory) {
+        return studentIds;
+    }
+}
